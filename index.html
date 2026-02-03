@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bity-pac Game</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            color: #FFFFFF;
+        }
+        
+        #gameContainer {
+            text-align: center;
+        }
+        
+        #gameCanvas {
+            border: 2px solid #F71964;
+            background-color: #000000;
+        }
+        
+        #gameInfo {
+            margin-top: 10px;
+            font-size: 18px;
+        }
+        
+        #score {
+            color: #F71964;
+            font-weight: bold;
+        }
+        
+        #lives {
+            color: #FFFFFF;
+            margin-left: 20px;
+        }
+        
+        #startScreen {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            border: 2px solid #F71964;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        #gameOverScreen {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgba(0, 0, 0, 0.9);
+            padding: 20px;
+            border: 2px solid #F71964;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        #warningMessage {
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgba(247, 25, 100, 0.9);
+            color: #FFFFFF;
+            padding: 15px 25px;
+            border: 2px solid #FFFFFF;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            z-index: 1000;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        h1 {
+            color: #F71964;
+            margin-bottom: 15px;
+        }
+        
+        .instruction {
+            color: #FFFFFF;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div id="gameContainer">
+        <canvas id="gameCanvas" width="600" height="450"></canvas>
+        
+        <div id="gameInfo">
+            <span id="score">Score: 0</span>
+            <span id="lives">Lives: 3</span>
+        </div>
+        
+        <div id="startScreen">
+            <h1>BITY-PAC</h1>
+            <div class="instruction">Use arrow keys to move!</div>
+            <div class="instruction">Press any arrow key to start</div>
+        </div>
+        
+        <div id="gameOverScreen" class="hidden">
+            <h1>Oh, nooo! You are fired!</h1>
+            <div class="instruction">Final Score: <span id="finalScore">0</span></div>
+            <div class="instruction">Press any arrow key to restart</div>
+        </div>
+        
+        <div id="warningMessage" class="hidden">
+            <div id="warningText"></div>
+        </div>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>
